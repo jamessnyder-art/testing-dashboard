@@ -21,7 +21,6 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); min-height: 100vh; }
 
-  /* HEADER */
   .site-header { background: var(--ink); color: #fff; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 20px rgba(0,0,0,.3); }
   .header-inner { max-width: 1400px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 64px; }
   .header-brand { display: flex; align-items: center; gap: 14px; }
@@ -30,7 +29,6 @@
   .header-subtitle { font-size: .72rem; opacity: .55; letter-spacing: .08em; text-transform: uppercase; margin-top: 1px; }
   .header-meta { font-size: .75rem; opacity: .55; text-align: right; line-height: 1.6; }
 
-  /* NAV */
   .nav-strip { background: var(--white); border-bottom: 2px solid var(--border); overflow-x: auto; scrollbar-width: none; }
   .nav-strip::-webkit-scrollbar { display: none; }
   .nav-inner { max-width: 1400px; margin: 0 auto; padding: 0 24px; display: flex; white-space: nowrap; }
@@ -38,7 +36,6 @@
   .nav-btn:hover { color: var(--ink); background: var(--cream); }
   .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
 
-  /* MAIN */
   .main { max-width: 1400px; margin: 0 auto; padding: 32px 24px 64px; }
   .page { display: none; }
   .page.active { display: block; }
@@ -47,7 +44,6 @@
   .section-title { font-family: 'DM Serif Display', serif; font-size: 2rem; line-height: 1.1; }
   .section-subtitle { font-size: .85rem; color: var(--ink-light); margin-top: 6px; }
 
-  /* SUMMARY CARDS */
   .summary-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 16px; margin-bottom: 36px; }
   .summary-card { background: var(--white); border-radius: var(--card-radius); padding: 20px 22px; border: 1.5px solid var(--border); box-shadow: 0 2px 8px var(--shadow); position: relative; overflow: hidden; }
   .summary-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--c, var(--accent)); }
@@ -55,7 +51,6 @@
   .summary-card-value { font-family: 'DM Serif Display', serif; font-size: 2.2rem; line-height: 1; }
   .summary-card-sub { font-size: .75rem; color: var(--ink-light); margin-top: 4px; }
 
-  /* TEST SECTIONS */
   .test-section { background: var(--white); border-radius: var(--card-radius); border: 1.5px solid var(--border); box-shadow: 0 2px 12px var(--shadow); margin-bottom: 28px; overflow: hidden; }
   .test-section-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px 16px; border-bottom: 1.5px solid var(--border); cursor: pointer; user-select: none; }
   .test-section-header:hover { background: var(--cream); }
@@ -71,7 +66,6 @@
   .chart-title { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
   .chart-canvas-wrap { position: relative; height: 260px; }
 
-  /* TABLE */
   .data-table { width: 100%; border-collapse: collapse; font-size: .8rem; margin-top: 8px; }
   .data-table thead th { background: var(--cream); padding: 8px 12px; text-align: left; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-light); border-bottom: 2px solid var(--border); }
   .data-table thead th:last-child { text-align: right; }
@@ -84,7 +78,6 @@
   .pct-bar-fill { height: 100%; border-radius: 3px; }
   .pct-bar-label { font-size: .78rem; font-weight: 600; width: 44px; text-align: right; flex-shrink: 0; }
 
-  /* SCHOOL GRID */
   .school-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap: 16px; margin-bottom: 28px; }
   .school-card { background: var(--white); border-radius: var(--card-radius); border: 1.5px solid var(--border); box-shadow: 0 2px 8px var(--shadow); padding: 20px; cursor: pointer; transition: all .2s; }
   .school-card:hover { box-shadow: 0 6px 24px var(--shadow); transform: translateY(-2px); border-color: var(--accent); }
@@ -96,61 +89,49 @@
   .school-mini-fill { height: 100%; border-radius: 3px; }
   .school-mini-pct { width: 32px; text-align: right; font-size: .7rem; font-weight: 600; }
 
-  /* SCHOOL DETAIL */
   .school-detail-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
   .back-btn { background: var(--white); border: 1.5px solid var(--border); border-radius: 8px; padding: 8px 16px; font-family: 'DM Sans',sans-serif; font-size: .82rem; font-weight: 500; cursor: pointer; color: var(--ink); display: flex; align-items: center; gap: 6px; transition: all .2s; flex-shrink: 0; }
   .back-btn:hover { background: var(--cream); }
 
-  /* UPLOAD PAGE */
-  .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
-  @media(max-width:700px){ .upload-grid { grid-template-columns: 1fr; } }
-  .upload-card { background: var(--white); border-radius: var(--card-radius); border: 2px dashed var(--border); padding: 36px 28px; text-align: center; transition: border-color .2s; }
-  .upload-card.drag-over { border-color: var(--accent); background: #fff8f5; }
-  .upload-icon { font-size: 2.2rem; margin-bottom: 10px; }
-  .upload-title { font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin-bottom: 6px; }
-  .upload-sub { font-size: .78rem; color: var(--ink-light); margin-bottom: 18px; }
-  .btn { display: inline-block; padding: 10px 22px; border-radius: 8px; font-family: 'DM Sans',sans-serif; font-size: .88rem; font-weight: 600; cursor: pointer; transition: opacity .2s; border: none; }
+  /* STATUS PAGE */
+  .status-page { text-align: center; padding: 80px 24px; }
+  .status-icon { font-size: 3.5rem; margin-bottom: 20px; }
+  .status-title { font-family: 'DM Serif Display', serif; font-size: 1.8rem; margin-bottom: 10px; }
+  .status-text { font-size: .9rem; color: var(--ink-light); max-width: 480px; margin: 0 auto 24px; line-height: 1.6; }
+  .status-files { display: flex; flex-direction: column; gap: 8px; max-width: 420px; margin: 0 auto 28px; text-align: left; }
+  .status-file { background: var(--white); border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: .8rem; display: flex; align-items: center; gap: 10px; }
+  .status-file-badge { font-size: .65rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 10px; flex-shrink: 0; }
+  .badge-district { background: #fff0ea; color: #c05a2e; }
+  .badge-school   { background: #eaf4ff; color: #2060a0; }
+  .status-file-name { flex: 1; color: var(--ink); }
+  .status-file-date { font-size: .72rem; color: var(--ink-light); flex-shrink: 0; }
+
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 24px; border-radius: 8px; font-family: 'DM Sans',sans-serif; font-size: .88rem; font-weight: 600; cursor: pointer; border: none; transition: opacity .2s; }
   .btn-primary { background: var(--accent); color: #fff; }
   .btn-primary:hover { opacity: .88; }
-  .btn-primary:disabled { opacity: .4; cursor: not-allowed; }
   .btn-secondary { background: var(--white); color: var(--ink); border: 1.5px solid var(--border); }
   .btn-secondary:hover { background: var(--cream); }
-  .btn-success { background: #2e7d4f; color: #fff; }
-  .btn-success:hover { opacity: .88; }
-  .file-list { margin-top: 12px; font-size: .76rem; color: var(--ink-light); text-align: left; }
-  .file-item { padding: 3px 0; border-bottom: 1px solid var(--border); }
-  .upload-actions { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
-  .status-bar { background: var(--white); border: 1.5px solid var(--border); border-radius: 10px; padding: 14px 20px; font-size: .82rem; color: var(--ink-light); text-align: center; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; }
-  .status-bar.success { border-color: #2e7d4f; color: #2e7d4f; background: #f0faf4; }
-  .status-bar.error { border-color: #b84040; color: #b84040; background: #fdf0f0; }
 
-  /* SNAPSHOT BANNER */
-  .snapshot-banner { background: linear-gradient(135deg, #1a1a2e, #2d2d50); color: #fff; border-radius: var(--card-radius); padding: 24px 28px; margin-bottom: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
-  .snapshot-banner-text { font-size: .9rem; line-height: 1.5; opacity: .9; }
-  .snapshot-banner-title { font-family: 'DM Serif Display', serif; font-size: 1.2rem; margin-bottom: 4px; opacity: 1; }
-
-  /* EMPTY STATE */
-  .empty-state { text-align: center; padding: 60px 24px; color: var(--ink-light); }
-  .empty-state-icon { font-size: 3rem; margin-bottom: 14px; }
-  .empty-state-text { font-size: 1rem; margin-bottom: 8px; }
-  .empty-state-sub { font-size: .82rem; }
-
-  /* LOADING */
-  .processing-overlay { position: fixed; inset: 0; background: rgba(248,246,241,.88); display: flex; align-items: center; justify-content: center; z-index: 999; backdrop-filter: blur(4px); flex-direction: column; gap: 16px; }
-  .processing-overlay.hidden { display: none; }
+  /* LOADING SPINNER */
+  .spinner-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 80px 0; }
   .spin { width: 44px; height: 44px; border: 4px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .processing-text { font-size: .9rem; color: var(--ink-light); }
+  .spin-label { font-size: .88rem; color: var(--ink-light); }
+
+  /* PROGRESS BAR for loading files */
+  .load-progress { max-width: 360px; margin: 0 auto; }
+  .load-progress-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+  .load-progress-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width .3s ease; }
+  .load-progress-text { font-size: .78rem; color: var(--ink-light); text-align: center; }
+
+  /* LAST UPDATED CHIP */
+  .updated-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--white); border: 1.5px solid var(--border); border-radius: 20px; padding: 4px 12px; font-size: .75rem; color: var(--ink-light); margin-bottom: 20px; }
+  .updated-dot { width: 7px; height: 7px; border-radius: 50%; background: #2e7d4f; flex-shrink: 0; }
 
   @media(max-width:600px){ .header-meta { display: none; } .main { padding: 20px 16px 48px; } .summary-row { grid-template-columns: repeat(2,1fr); } }
 </style>
 </head>
 <body>
-
-<div class="processing-overlay hidden" id="proc-overlay">
-  <div class="spin"></div>
-  <div class="processing-text" id="proc-text">Processing files…</div>
-</div>
 
 <header class="site-header">
   <div class="header-inner">
@@ -158,7 +139,7 @@
       <div class="header-badge">📊</div>
       <div>
         <div class="header-title" id="hdr-title">State Testing Dashboard</div>
-        <div class="header-subtitle" id="hdr-sub">Upload files to begin</div>
+        <div class="header-subtitle" id="hdr-sub">2025–2026 Administration</div>
       </div>
     </div>
     <div class="header-meta" id="hdr-meta"></div>
@@ -167,65 +148,39 @@
 
 <nav class="nav-strip">
   <div class="nav-inner">
-    <button class="nav-btn active" onclick="showPage('upload',this)">📂 Upload Reports</button>
-    <button class="nav-btn" onclick="showPage('district',this)" id="nav-district">🏫 District Overview</button>
-    <button class="nav-btn" onclick="showPage('schools',this)" id="nav-schools">🏛 School Sites</button>
+    <button class="nav-btn active" onclick="showPage('district',this)">🏫 District Overview</button>
+    <button class="nav-btn" onclick="showPage('schools',this)">🏛 School Sites</button>
+    <button class="nav-btn" onclick="showPage('files',this)">📂 Data Files</button>
   </div>
 </nav>
 
 <main class="main">
 
-  <!-- UPLOAD -->
-  <div id="page-upload" class="page active">
-    <div class="section-header">
-      <div class="section-title">Upload Report Files</div>
-      <div class="section-subtitle">Drop your .xlsx exports here — data is processed entirely in your browser, nothing is sent to any server.</div>
-    </div>
-
-    <div class="upload-grid">
-      <div class="upload-card" id="drop-d" ondragover="dOver(event,'drop-d')" ondragleave="dLeave('drop-d')" ondrop="dDrop(event,'district')">
-        <div class="upload-icon">🏫</div>
-        <div class="upload-title">District Reports</div>
-        <div class="upload-sub">DistrictTestCompletionRates .xlsx files</div>
-        <button class="btn btn-primary" onclick="document.getElementById('fi-d').click()">Choose Files</button>
-        <input type="file" id="fi-d" accept=".xlsx" multiple style="display:none" onchange="queueFiles(this.files,'district')">
-        <div class="file-list" id="fl-d"></div>
-      </div>
-      <div class="upload-card" id="drop-s" ondragover="dOver(event,'drop-s')" ondragleave="dLeave('drop-s')" ondrop="dDrop(event,'school')">
-        <div class="upload-icon">🏛</div>
-        <div class="upload-title">School Site Reports</div>
-        <div class="upload-sub">InstitutionTestCompletionRates .xlsx files</div>
-        <button class="btn btn-primary" onclick="document.getElementById('fi-s').click()">Choose Files</button>
-        <input type="file" id="fi-s" accept=".xlsx" multiple style="display:none" onchange="queueFiles(this.files,'school')">
-        <div class="file-list" id="fl-s"></div>
-      </div>
-    </div>
-
-    <div class="upload-actions">
-      <button class="btn btn-primary" id="btn-process" onclick="processFiles()" disabled>⚡ Process & Load Dashboard</button>
-      <button class="btn btn-secondary" onclick="clearAll()">🗑 Clear All</button>
-      <button class="btn btn-success" id="btn-export" onclick="exportSnapshot()" style="display:none">💾 Export Shareable Snapshot</button>
-    </div>
-
-    <div class="status-bar" id="status-bar">Select report files above to get started.</div>
-
-    <div class="snapshot-banner" id="snapshot-info" style="display:none; margin-top: 24px;">
-      <div>
-        <div class="snapshot-banner-title">📤 Share This Dashboard</div>
-        <div class="snapshot-banner-text">Click <strong>Export Shareable Snapshot</strong> to download a standalone .html file with all the current data baked in.<br>Anyone can open it in a browser — no server, no login, no uploads needed.</div>
-      </div>
-      <button class="btn btn-success" onclick="exportSnapshot()">💾 Export Snapshot</button>
-    </div>
-  </div>
-
   <!-- DISTRICT -->
-  <div id="page-district" class="page">
-    <div class="section-header">
-      <div class="section-title">District-Wide Completion Rates</div>
-      <div class="section-subtitle" id="dist-sub">All test programs</div>
+  <div id="page-district" class="page active">
+    <div id="district-loading" class="spinner-wrap">
+      <div class="spin"></div>
+      <div class="spin-label">Loading data from Google Drive…</div>
+      <div class="load-progress">
+        <div class="load-progress-bar"><div class="load-progress-fill" id="load-bar" style="width:0%"></div></div>
+        <div class="load-progress-text" id="load-text">Connecting…</div>
+      </div>
     </div>
-    <div class="summary-row" id="dist-summary"></div>
-    <div id="dist-sections"></div>
+    <div id="district-content" style="display:none">
+      <div class="section-header">
+        <div class="section-title">District-Wide Completion Rates</div>
+        <div class="section-subtitle" id="dist-sub"></div>
+      </div>
+      <div class="updated-chip" id="updated-chip"><div class="updated-dot"></div><span id="updated-text">Loading…</span></div>
+      <div class="summary-row" id="dist-summary"></div>
+      <div id="dist-sections"></div>
+    </div>
+    <div id="district-error" style="display:none" class="status-page">
+      <div class="status-icon">⚠️</div>
+      <div class="status-title">Couldn't load data</div>
+      <div class="status-text" id="error-text">There was a problem connecting to Google Drive.</div>
+      <button class="btn btn-primary" onclick="loadAll()">↺ Try Again</button>
+    </div>
   </div>
 
   <!-- SCHOOLS -->
@@ -250,13 +205,29 @@
     </div>
   </div>
 
+  <!-- FILES PAGE -->
+  <div id="page-files" class="page">
+    <div class="section-header">
+      <div class="section-title">Data Files</div>
+      <div class="section-subtitle">Files currently loaded from your Google Drive folder. Add new .xlsx files to the folder and refresh to update the dashboard.</div>
+    </div>
+    <div id="files-list"></div>
+    <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap;">
+      <button class="btn btn-primary" onclick="loadAll()">↺ Refresh from Drive</button>
+      <a class="btn btn-secondary" id="drive-folder-link" href="#" target="_blank">📁 Open Drive Folder</a>
+    </div>
+  </div>
+
 </main>
 
 <script>
-// ─── State ────────────────────────────────────────────────────────────────────
-const PENDING = { district: [], school: [] };
-let DATA = null;
-const CHARTS = {};
+// ─── CONFIGURE THESE TWO VALUES ───────────────────────────────────────────────
+// Replace with your Apps Script Web App URL (you'll get this after deploying the script)
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwqgO5-0Q7tHzevkSbdhvZZ_OHTR7At6J4h1DBBaGbx1qLKbpFcgQOCjgzXDNG9309R/exec';
+
+// Replace with your Google Drive folder ID (from the folder's share URL)
+const DRIVE_FOLDER_ID = '1TJGMYsmQANe6BuXYPpxGM4-w96fCDlCE';
+// ─────────────────────────────────────────────────────────────────────────────
 
 const PC = {
   'Smarter Summative': '#e8734a',
@@ -264,57 +235,108 @@ const PC = {
   'CAA ELA & Math':    '#6b9e5e',
   'CAA Science':       '#9b6bb5',
 };
+const CHARTS = {};
+let DATA = null;
+let FILE_LIST = [];
 
-// ─── Drag/drop ────────────────────────────────────────────────────────────────
-function dOver(e, id) { e.preventDefault(); document.getElementById(id).classList.add('drag-over'); }
-function dLeave(id)   { document.getElementById(id).classList.remove('drag-over'); }
-function dDrop(e, type) {
-  e.preventDefault();
-  dLeave(type === 'district' ? 'drop-d' : 'drop-s');
-  queueFiles(e.dataTransfer.files, type);
-}
+// ─── LOAD PIPELINE ────────────────────────────────────────────────────────────
+async function loadAll() {
+  showDistrictState('loading');
+  setProgress(5, 'Fetching file list from Google Drive…');
 
-function queueFiles(files, type) {
-  PENDING[type] = Array.from(files);
-  const el = document.getElementById(type === 'district' ? 'fl-d' : 'fl-s');
-  el.innerHTML = PENDING[type].map(f => `<div class="file-item">📄 ${f.name}</div>`).join('');
-  document.getElementById('btn-process').disabled = !(PENDING.district.length || PENDING.school.length);
-}
+  try {
+    // Step 1: Get file list from Apps Script
+    const listRes = await fetch(APPS_SCRIPT_URL);
+    if (!listRes.ok) throw new Error('Apps Script returned status ' + listRes.status);
+    const listData = await listRes.json();
+    if (!listData.ok) throw new Error(listData.error || 'Unknown error from Apps Script');
 
-function clearAll() {
-  PENDING.district = []; PENDING.school = [];
-  ['fl-d','fl-s'].forEach(id => document.getElementById(id).innerHTML = '');
-  document.getElementById('btn-process').disabled = true;
-  setStatus('Cleared.', '');
-}
+    FILE_LIST = listData.files;
+    renderFilesList();
 
-// ─── XLSX parsing ─────────────────────────────────────────────────────────────
-function readXlsx(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = e => {
+    if (!FILE_LIST.length) {
+      showError('No .xlsx files found in your Drive folder. Upload some report files and try again.');
+      return;
+    }
+
+    setProgress(15, `Found ${FILE_LIST.length} file(s). Downloading…`);
+
+    // Step 2: Download and parse each file
+    const districtRows = [], schoolRows = [];
+    for (let i = 0; i < FILE_LIST.length; i++) {
+      const f = FILE_LIST[i];
+      const pct = 15 + Math.round((i / FILE_LIST.length) * 75);
+      setProgress(pct, `Parsing ${f.name}…`);
       try {
-        const wb = XLSX.read(e.target.result, { type: 'array' });
-        const ws = wb.Sheets[wb.SheetNames[0]];
-        resolve(XLSX.utils.sheet_to_json(ws));
-      } catch(err) { reject(err); }
+        const rows = await fetchXlsx(f.id);
+        if (f.type === 'district') districtRows.push(...rows);
+        else schoolRows.push(...rows);
+      } catch(e) {
+        console.warn('Could not parse', f.name, e.message);
+      }
+    }
+
+    setProgress(92, 'Processing data…');
+
+    // Step 3: Build DATA object
+    let districtName = 'District', reportDate = '';
+    const firstRow = districtRows[0] || schoolRows[0];
+    if (firstRow) {
+      districtName = firstRow['District Name'] || 'District';
+      reportDate   = firstRow['Date'] || '';
+    }
+
+    DATA = {
+      district_name: districtName,
+      report_date:   reportDate,
+      district:      buildDistrictData(districtRows),
+      schools:       buildSchoolData(schoolRows),
     };
-    reader.onerror = reject;
-    reader.readAsArrayBuffer(file);
-  });
+
+    setProgress(100, 'Done!');
+    setTimeout(() => {
+      renderAll();
+      showDistrictState('content');
+    }, 300);
+
+  } catch(e) {
+    console.error(e);
+    showError('Could not load data: ' + e.message + '. Make sure your Apps Script is deployed correctly and the folder is shared.');
+  }
 }
 
+// ─── FETCH & PARSE XLSX from Drive ───────────────────────────────────────────
+async function fetchXlsx(fileId) {
+  // Use a CORS proxy for Drive downloads (Drive blocks direct cross-origin fetches)
+  const url = `https://drive.google.com/uc?export=download&id=${fileId}`;
+  
+  // Try direct first (works if served from same origin or CORS is allowed)
+  let res;
+  try {
+    res = await fetch(url);
+    if (!res.ok) throw new Error('Direct fetch failed');
+  } catch(e) {
+    // Fall back: route through Apps Script which can fetch from Drive server-side
+    const proxyUrl = APPS_SCRIPT_URL + '?action=file&id=' + fileId;
+    res = await fetch(proxyUrl);
+    if (!res.ok) throw new Error('Could not fetch file ' + fileId);
+  }
+  
+  const buf = await res.arrayBuffer();
+  const wb  = XLSX.read(buf, { type: 'array' });
+  return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+}
+
+// ─── DATA PROCESSING ──────────────────────────────────────────────────────────
 function cleanPct(v) {
   if (typeof v === 'string') return parseFloat(v.replace('%','')) || 0;
   if (typeof v === 'number') return v <= 1 ? v * 100 : v;
   return 0;
 }
 
-async function parseDistrict(files) {
-  const all = [];
-  for (const f of files) all.push(...await readXlsx(f));
+function buildDistrictData(rows) {
   const byTest = {};
-  all.forEach(r => {
+  rows.forEach(r => {
     if (!r['Test Name']) return;
     const ex = byTest[r['Test Name']];
     if (!ex || new Date(r['Date']) >= new Date(ex['Date'])) byTest[r['Test Name']] = r;
@@ -328,19 +350,17 @@ async function parseDistrict(files) {
   return out;
 }
 
-async function parseSchools(files) {
-  const all = [];
-  for (const f of files) all.push(...await readXlsx(f));
+function buildSchoolData(rows) {
   const byKey = {};
-  all.forEach(r => {
-    const k = (r['School Name']||'') + '|' + (r['Test Name']||'');
+  rows.forEach(r => {
+    const k = (r['School Name']||'')+'|'+(r['Test Name']||'');
     const ex = byKey[k];
     if (!ex || new Date(r['Date']) >= new Date(ex['Date'])) byKey[k] = r;
   });
   const out = {};
   Object.values(byKey).forEach(r => {
     const s = r['School Name'], p = r['Test Program'];
-    if (!s || !p) return;
+    if (!s||!p) return;
     if (!out[s]) out[s] = {};
     if (!out[s][p]) out[s][p] = [];
     out[s][p].push({ 'Test Name': r['Test Name'], 'Registered Tests': +r['Registered Tests']||0, 'Completed Tests': +r['Completed Tests']||0, pct_completed: cleanPct(r['Percent Completed']) });
@@ -348,37 +368,7 @@ async function parseSchools(files) {
   return out;
 }
 
-// ─── Process ──────────────────────────────────────────────────────────────────
-async function processFiles() {
-  showProc(true, 'Reading files…');
-  try {
-    let districtName = 'District', reportDate = '';
-    const district = PENDING.district.length ? await parseDistrict(PENDING.district) : {};
-    const schools  = PENDING.school.length  ? await parseSchools(PENDING.school)    : {};
-
-    // Get meta from first file
-    const firstRows = PENDING.district.length ? await readXlsx(PENDING.district[0])
-                    : PENDING.school.length   ? await readXlsx(PENDING.school[0]) : [];
-    if (firstRows.length) {
-      districtName = firstRows[0]['District Name'] || 'District';
-      reportDate   = firstRows[0]['Date'] || '';
-    }
-
-    DATA = { district_name: districtName, report_date: reportDate, district, schools };
-    renderAll();
-
-    setStatus(`✅ Loaded data for ${districtName}. Use the nav tabs to explore results.`, 'success');
-    document.getElementById('btn-export').style.display = 'inline-block';
-    document.getElementById('snapshot-info').style.display = 'flex';
-  } catch(e) {
-    setStatus('⚠️ Error reading files: ' + e.message, 'error');
-    console.error(e);
-  } finally {
-    showProc(false);
-  }
-}
-
-// ─── Render ───────────────────────────────────────────────────────────────────
+// ─── RENDER ───────────────────────────────────────────────────────────────────
 function renderAll() {
   if (!DATA) return;
   const dt = DATA.report_date ? new Date(DATA.report_date) : null;
@@ -386,80 +376,63 @@ function renderAll() {
 
   document.getElementById('hdr-title').textContent = DATA.district_name + ' — State Testing';
   document.getElementById('hdr-sub').textContent   = DATA.district_name + ' · 2025–2026';
-  document.getElementById('hdr-meta').innerHTML    = (dateStr ? 'Report Date: ' + dateStr + '<br>' : '') + '2025–2026 Administration';
+  document.getElementById('hdr-meta').innerHTML    = (dateStr ? 'Report Date: '+dateStr+'<br>' : '') + '2025–2026 Administration';
   document.getElementById('dist-sub').textContent  = 'All test programs · ' + DATA.district_name + (dateStr ? ' · As of ' + dt.toLocaleDateString() : '');
+
+  const now = new Date();
+  document.getElementById('updated-text').textContent = 'Last refreshed ' + now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
 
   buildSummaryCards(document.getElementById('dist-summary'), DATA.district);
   buildTestSections(document.getElementById('dist-sections'), DATA.district, 'dist');
   buildSchoolGrid();
 }
 
-function pctColor(v) {
-  if (v === 0)  return '#d0d0d0';
-  if (v >= 80)  return '#2e7d4f';
-  if (v >= 40)  return '#c47a1e';
-  return '#b84040';
-}
-
-function gradeSort(a, b) {
-  const g = s => { const m=(s['Test Name']||'').match(/Grade (\d+)/i)||(s['Test Name']||'').match(/(\d+)/); return m?+m[1]:999; };
-  return g(a)-g(b);
-}
-
-function shortLbl(n) {
-  return n.replace(/CAA Grade \d+ - /,'').replace('CAA ','').replace(' CAT Test',' CAT').replace('Performance Task','PT').replace(' Sciences',' Sci.');
-}
+function pctColor(v) { return v===0?'#d0d0d0':v>=80?'#2e7d4f':v>=40?'#c47a1e':'#b84040'; }
+function gradeSort(a,b) { const g=s=>{const m=(s['Test Name']||'').match(/Grade (\d+)/i)||(s['Test Name']||'').match(/(\d+)/);return m?+m[1]:999;};return g(a)-g(b); }
+function shortLbl(n) { return n.replace(/CAA Grade \d+ - /,'').replace('CAA ','').replace(' CAT Test',' CAT').replace('Performance Task','PT').replace(' Sciences',' Sci.'); }
 
 function buildSummaryCards(el, pd) {
-  if (!pd || !Object.keys(pd).length) { el.innerHTML=''; return; }
-  const all = Object.values(pd).flat();
-  const tr = all.reduce((s,r)=>s+r['Registered Tests'],0);
-  const tc = all.reduce((s,r)=>s+r['Completed Tests'],0);
-  const op = tr>0?(tc/tr*100).toFixed(1):'0.0';
-  let h = `<div class="summary-card" style="--c:#1a1a2e"><div class="summary-card-label">Overall Completion</div><div class="summary-card-value">${op}%</div><div class="summary-card-sub">${tc.toLocaleString()} / ${tr.toLocaleString()} tests</div></div>`;
+  if (!pd||!Object.keys(pd).length) { el.innerHTML=''; return; }
+  const all=Object.values(pd).flat(), tr=all.reduce((s,r)=>s+r['Registered Tests'],0), tc=all.reduce((s,r)=>s+r['Completed Tests'],0);
+  const op=tr>0?(tc/tr*100).toFixed(1):'0.0';
+  let h=`<div class="summary-card" style="--c:#1a1a2e"><div class="summary-card-label">Overall Completion</div><div class="summary-card-value">${op}%</div><div class="summary-card-sub">${tc.toLocaleString()} / ${tr.toLocaleString()} tests</div></div>`;
   Object.entries(pd).forEach(([p,rows])=>{
     const r=rows.reduce((s,r)=>s+r['Registered Tests'],0), c=rows.reduce((s,r)=>s+r['Completed Tests'],0);
     const pct=r>0?(c/r*100).toFixed(1):'0.0';
     h+=`<div class="summary-card" style="--c:${PC[p]||'#888'}"><div class="summary-card-label">${p}</div><div class="summary-card-value">${pct}%</div><div class="summary-card-sub">${c.toLocaleString()} / ${r.toLocaleString()} tests</div></div>`;
   });
-  el.innerHTML = h;
+  el.innerHTML=h;
 }
 
 function buildTestSections(container, pd, pfx) {
-  container.innerHTML = '';
-  if (!pd||!Object.keys(pd).length) {
-    container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📭</div><div class="empty-state-text">No data loaded.</div><div class="empty-state-sub">Upload files in the Upload tab.</div></div>`;
-    return;
-  }
-  ['Smarter Summative','CAST','CAA ELA & Math','CAA Science'].forEach(prog => {
+  container.innerHTML='';
+  if (!pd||!Object.keys(pd).length) { container.innerHTML='<div style="text-align:center;padding:40px;color:var(--ink-light)">No data available.</div>'; return; }
+  ['Smarter Summative','CAST','CAA ELA & Math','CAA Science'].forEach(prog=>{
     if (!pd[prog]) return;
-    const rows = [...pd[prog]].sort(gradeSort);
-    const color = PC[prog];
-    const id = (pfx+'_'+prog).replace(/[^a-z0-9]/gi,'_');
-
-    let cs = [];
+    const rows=[...pd[prog]].sort(gradeSort), color=PC[prog], id=(pfx+'_'+prog).replace(/[^a-z0-9]/gi,'_');
+    let cs=[];
     if (prog==='Smarter Summative') {
       const ela=rows.filter(r=>r['Test Name'].includes('ELA')), math=rows.filter(r=>r['Test Name'].includes('Math'));
-      if (ela.length)  cs.push({title:'ELA', color:'#e8734a', rows:ela});
-      if (math.length) cs.push({title:'Math',color:'#4a90a4', rows:math});
+      if (ela.length)  cs.push({title:'ELA', color:'#e8734a',rows:ela});
+      if (math.length) cs.push({title:'Math',color:'#4a90a4',rows:math});
     } else cs.push({title:prog,color,rows});
 
-    const chartsH = cs.map((c,i)=>`<div>
+    const chartsH=cs.map((c,i)=>`<div>
       <div class="chart-title"><span style="width:8px;height:8px;border-radius:50%;background:${c.color};flex-shrink:0;display:inline-block"></span>${c.title} — % Completed</div>
       <div class="chart-canvas-wrap"><canvas id="${id}_c${i}"></canvas></div>
     </div>`).join('');
 
-    const tableH = `<div style="grid-column:1/-1"><table class="data-table">
+    const tableH=`<div style="grid-column:1/-1"><table class="data-table">
       <thead><tr><th>Test Name</th><th>Registered</th><th>Completed</th><th>% Completed</th></tr></thead>
-      <tbody>${rows.map(r=>{const bc=pctColor(r.pct_completed);return `<tr>
+      <tbody>${rows.map(r=>{const bc=pctColor(r.pct_completed);return`<tr>
         <td>${r['Test Name']}</td><td>${r['Registered Tests'].toLocaleString()}</td><td>${r['Completed Tests'].toLocaleString()}</td>
         <td><div class="pct-bar-wrap"><div class="pct-bar-track"><div class="pct-bar-fill" style="width:${r.pct_completed}%;background:${bc}"></div></div>
         <span class="pct-bar-label" style="color:${bc}">${r.pct_completed.toFixed(1)}%</span></div></td>
       </tr>`;}).join('')}</tbody></table></div>`;
 
-    const sec = document.createElement('div');
-    sec.className = 'test-section';
-    sec.innerHTML = `
+    const sec=document.createElement('div');
+    sec.className='test-section';
+    sec.innerHTML=`
       <div class="test-section-header" onclick="this.parentElement.classList.toggle('collapsed')">
         <div class="test-section-title-row"><div class="test-section-badge" style="background:${color}"></div><div class="test-section-name">${prog}</div></div>
         <span class="test-section-toggle">▾</span>
@@ -469,34 +442,27 @@ function buildTestSections(container, pd, pfx) {
 
     requestAnimationFrame(()=>{
       cs.forEach((c,i)=>{
-        const cid = id+'_c'+i;
+        const cid=id+'_c'+i;
         if (CHARTS[cid]) CHARTS[cid].destroy();
-        const ctx = document.getElementById(cid);
-        if (!ctx) return;
-        const vals = c.rows.map(r=>r.pct_completed);
-        CHARTS[cid] = new Chart(ctx, {
-          type:'bar',
-          data:{ labels:c.rows.map(r=>shortLbl(r['Test Name'])),
-            datasets:[{data:vals, backgroundColor:vals.map(v=>v===0?'rgba(200,200,200,.5)':v>=80?'rgba(46,125,79,.75)':v>=40?'rgba(196,122,30,.75)':'rgba(184,64,64,.75)'), borderRadius:5, borderSkipped:false}]},
-          options:{ responsive:true, maintainAspectRatio:false,
-            plugins:{ legend:{display:false}, tooltip:{callbacks:{label:c=>` ${c.raw.toFixed(1)}% completed`}}},
-            scales:{ y:{min:0,max:100,ticks:{callback:v=>v+'%',font:{size:10,family:'DM Sans'},color:'#6b6b8a'},grid:{color:'rgba(0,0,0,.05)'}},
-                     x:{ticks:{font:{size:9,family:'DM Sans'},color:'#6b6b8a',maxRotation:40,minRotation:30},grid:{display:false}}}}
-        });
+        const ctx=document.getElementById(cid); if (!ctx) return;
+        const vals=c.rows.map(r=>r.pct_completed);
+        CHARTS[cid]=new Chart(ctx,{type:'bar',
+          data:{labels:c.rows.map(r=>shortLbl(r['Test Name'])),datasets:[{data:vals,backgroundColor:vals.map(v=>v===0?'rgba(200,200,200,.5)':v>=80?'rgba(46,125,79,.75)':v>=40?'rgba(196,122,30,.75)':'rgba(184,64,64,.75)'),borderRadius:5,borderSkipped:false}]},
+          options:{responsive:true,maintainAspectRatio:false,
+            plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.raw.toFixed(1)}% completed`}}},
+            scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%',font:{size:10,family:'DM Sans'},color:'#6b6b8a'},grid:{color:'rgba(0,0,0,.05)'}},
+                    x:{ticks:{font:{size:9,family:'DM Sans'},color:'#6b6b8a',maxRotation:40,minRotation:30},grid:{display:false}}}}});
       });
     });
   });
 }
 
 function buildSchoolGrid() {
-  const grid = document.getElementById('school-grid');
-  if (!DATA||!DATA.schools||!Object.keys(DATA.schools).length) {
-    grid.innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-icon">🏫</div><div class="empty-state-text">No school data loaded.</div></div>`;
-    return;
-  }
-  grid.innerHTML = Object.keys(DATA.schools).map(sch=>{
-    const pd = DATA.schools[sch];
-    const bars = ['Smarter Summative','CAST','CAA ELA & Math','CAA Science'].map(p=>{
+  const grid=document.getElementById('school-grid');
+  if (!DATA||!DATA.schools||!Object.keys(DATA.schools).length) { grid.innerHTML='<div style="text-align:center;padding:40px;color:var(--ink-light)">No school data loaded.</div>'; return; }
+  grid.innerHTML=Object.keys(DATA.schools).map(sch=>{
+    const pd=DATA.schools[sch];
+    const bars=['Smarter Summative','CAST','CAA ELA & Math','CAA Science'].map(p=>{
       if (!pd[p]) return '';
       const r=pd[p].reduce((s,x)=>s+x['Registered Tests'],0), c=pd[p].reduce((s,x)=>s+x['Completed Tests'],0);
       const pct=r>0?(c/r*100):0, bc=pctColor(pct);
@@ -506,8 +472,7 @@ function buildSchoolGrid() {
         <span class="school-mini-pct" style="color:${bc}">${pct.toFixed(0)}%</span></div>`;
     }).join('');
     return `<div class="school-card" onclick="showSchoolDetail(${JSON.stringify(sch)})">
-      <div class="school-card-name">${sch}</div>
-      <div class="school-mini-bars">${bars}</div></div>`;
+      <div class="school-card-name">${sch}</div><div class="school-mini-bars">${bars}</div></div>`;
   }).join('');
 }
 
@@ -515,9 +480,9 @@ function showSchoolDetail(sch) {
   document.getElementById('schools-list').style.display='none';
   document.getElementById('school-detail').style.display='block';
   document.getElementById('sch-name').textContent=sch;
-  const pd = DATA.schools[sch]||{};
-  buildSummaryCards(document.getElementById('sch-summary'), pd);
-  buildTestSections(document.getElementById('sch-sections'), pd, 'sch_'+sch.replace(/\s+/g,'_'));
+  const pd=DATA.schools[sch]||{};
+  buildSummaryCards(document.getElementById('sch-summary'),pd);
+  buildTestSections(document.getElementById('sch-sections'),pd,'sch_'+sch.replace(/\s+/g,'_'));
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -526,7 +491,27 @@ function showSchoolList() {
   document.getElementById('school-detail').style.display='none';
 }
 
-// ─── Navigation ───────────────────────────────────────────────────────────────
+// ─── FILES PAGE ───────────────────────────────────────────────────────────────
+function renderFilesList() {
+  const folderUrl = `https://drive.google.com/drive/folders/${DRIVE_FOLDER_ID}`;
+  document.getElementById('drive-folder-link').href = folderUrl;
+
+  const el = document.getElementById('files-list');
+  if (!FILE_LIST.length) {
+    el.innerHTML='<div style="color:var(--ink-light);font-size:.88rem;">No files found in the Drive folder.</div>';
+    return;
+  }
+  el.innerHTML = FILE_LIST.map(f=>{
+    const d = new Date(f.modified).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+    return `<div class="status-file">
+      <span class="status-file-badge ${f.type==='district'?'badge-district':'badge-school'}">${f.type==='district'?'District':'School'}</span>
+      <span class="status-file-name">📄 ${f.name}</span>
+      <span class="status-file-date">Updated ${d}</span>
+    </div>`;
+  }).join('');
+}
+
+// ─── NAV & UI HELPERS ─────────────────────────────────────────────────────────
 function showPage(name, btn) {
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
@@ -534,174 +519,24 @@ function showPage(name, btn) {
   if (btn) btn.classList.add('active');
 }
 
-// ─── Export Snapshot ──────────────────────────────────────────────────────────
-function exportSnapshot() {
-  if (!DATA) return;
-  showProc(true,'Generating snapshot…');
-  setTimeout(()=>{
-    try {
-      // Read current HTML and inject DATA as the embedded payload
-      const src = document.documentElement.outerHTML;
-      // Replace the SNAPSHOT_DATA placeholder or append a data script
-      const dataScript = `\n<script id="snapshot-payload">window.__SNAPSHOT__=${JSON.stringify(DATA)};<\/script>`;
-      
-      // Build a self-contained snapshot version
-      const snapshotHtml = buildSnapshotHtml(DATA);
-      const blob = new Blob([snapshotHtml], {type:'text/html'});
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      const d = DATA.report_date ? new Date(DATA.report_date) : new Date();
-      a.download = `TestingDashboard_${DATA.district_name.replace(/\s+/g,'_')}_${d.toISOString().slice(0,10)}.html`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-      setStatus('✅ Snapshot exported! Share the downloaded .html file — anyone can open it in a browser.','success');
-    } catch(e) {
-      setStatus('⚠️ Export failed: '+e.message,'error');
-    } finally { showProc(false); }
-  }, 100);
+function showDistrictState(state) {
+  document.getElementById('district-loading').style.display = state==='loading' ? 'flex' : 'none';
+  document.getElementById('district-content').style.display = state==='content' ? 'block' : 'none';
+  document.getElementById('district-error').style.display   = state==='error'   ? 'block' : 'none';
 }
 
-function buildSnapshotHtml(data) {
-  // This generates a standalone viewer-only dashboard with data baked in
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>State Testing Completion Rates — ${data.district_name}</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"><\/script>
-<style>
-:root{--ink:#1a1a2e;--ink-light:#4a4a6a;--cream:#f8f6f1;--white:#ffffff;--accent:#e8734a;--border:#e2ddd5;--shadow:rgba(26,26,46,0.08);--card-radius:14px;}
-*{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;}
-.site-header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,.3);}
-.header-inner{max-width:1400px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.header-brand{display:flex;align-items:center;gap:14px;}
-.header-badge{width:38px;height:38px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;}
-.header-title{font-family:'DM Serif Display',serif;font-size:1.2rem;}
-.header-subtitle{font-size:.72rem;opacity:.55;letter-spacing:.08em;text-transform:uppercase;margin-top:1px;}
-.header-meta{font-size:.75rem;opacity:.55;text-align:right;line-height:1.6;}
-.nav-strip{background:var(--white);border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none;}
-.nav-inner{max-width:1400px;margin:0 auto;padding:0 24px;display:flex;white-space:nowrap;}
-.nav-btn{background:none;border:none;padding:14px 20px;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;color:var(--ink-light);cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;}
-.nav-btn:hover{color:var(--ink);background:var(--cream);}
-.nav-btn.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600;}
-.main{max-width:1400px;margin:0 auto;padding:32px 24px 64px;}
-.page{display:none;}.page.active{display:block;}
-.section-header{margin-bottom:28px;}
-.section-title{font-family:'DM Serif Display',serif;font-size:2rem;line-height:1.1;}
-.section-subtitle{font-size:.85rem;color:var(--ink-light);margin-top:6px;}
-.summary-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:36px;}
-.summary-card{background:var(--white);border-radius:var(--card-radius);padding:20px 22px;border:1.5px solid var(--border);box-shadow:0 2px 8px var(--shadow);position:relative;overflow:hidden;}
-.summary-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--c,var(--accent));}
-.summary-card-label{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-light);margin-bottom:8px;}
-.summary-card-value{font-family:'DM Serif Display',serif;font-size:2.2rem;line-height:1;}
-.summary-card-sub{font-size:.75rem;color:var(--ink-light);margin-top:4px;}
-.test-section{background:var(--white);border-radius:var(--card-radius);border:1.5px solid var(--border);box-shadow:0 2px 12px var(--shadow);margin-bottom:28px;overflow:hidden;}
-.test-section-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 16px;border-bottom:1.5px solid var(--border);cursor:pointer;user-select:none;}
-.test-section-header:hover{background:var(--cream);}
-.test-section-title-row{display:flex;align-items:center;gap:12px;}
-.test-section-badge{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
-.test-section-name{font-family:'DM Serif Display',serif;font-size:1.25rem;}
-.test-section-toggle{font-size:1.2rem;color:var(--ink-light);transition:transform .3s;}
-.test-section.collapsed .test-section-toggle{transform:rotate(-90deg);}
-.test-section-body{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:28px;}
-.test-section.collapsed .test-section-body{display:none;}
-@media(max-width:900px){.test-section-body{grid-template-columns:1fr;}}
-.chart-title{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-light);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
-.chart-canvas-wrap{position:relative;height:260px;}
-.data-table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:8px;}
-.data-table thead th{background:var(--cream);padding:8px 12px;text-align:left;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-light);border-bottom:2px solid var(--border);}
-.data-table thead th:last-child{text-align:right;}
-.data-table tbody td{padding:9px 12px;border-bottom:1px solid var(--border);}
-.data-table tbody td:last-child{text-align:right;}
-.data-table tbody tr:last-child td{border-bottom:none;}
-.data-table tbody tr:hover td{background:var(--cream);}
-.pct-bar-wrap{display:flex;align-items:center;gap:8px;min-width:120px;}
-.pct-bar-track{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden;}
-.pct-bar-fill{height:100%;border-radius:3px;}
-.pct-bar-label{font-size:.78rem;font-weight:600;width:44px;text-align:right;flex-shrink:0;}
-.school-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:28px;}
-.school-card{background:var(--white);border-radius:var(--card-radius);border:1.5px solid var(--border);box-shadow:0 2px 8px var(--shadow);padding:20px;cursor:pointer;transition:all .2s;}
-.school-card:hover{box-shadow:0 6px 24px var(--shadow);transform:translateY(-2px);border-color:var(--accent);}
-.school-card-name{font-family:'DM Serif Display',serif;font-size:1rem;margin-bottom:12px;line-height:1.2;}
-.school-mini-bars{display:flex;flex-direction:column;gap:6px;}
-.school-mini-row{display:flex;align-items:center;gap:8px;font-size:.72rem;}
-.school-mini-label{width:68px;flex-shrink:0;color:var(--ink-light);font-weight:500;}
-.school-mini-track{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
-.school-mini-fill{height:100%;border-radius:3px;}
-.school-mini-pct{width:32px;text-align:right;font-size:.7rem;font-weight:600;}
-.school-detail-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px;}
-.back-btn{background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:8px 16px;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:6px;transition:all .2s;flex-shrink:0;}
-.back-btn:hover{background:var(--cream);}
-.snapshot-stamp{background:var(--ink);color:#fff;text-align:center;padding:10px;font-size:.75rem;opacity:.6;}
-@media(max-width:600px){.header-meta{display:none;}.main{padding:20px 16px 48px;}.summary-row{grid-template-columns:repeat(2,1fr);}}
-<\/style>
-</head>
-<body>
-<div class="snapshot-stamp">📸 Snapshot generated ${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})} · Read-only view</div>
-<header class="site-header">
-  <div class="header-inner">
-    <div class="header-brand">
-      <div class="header-badge">📊</div>
-      <div><div class="header-title">${data.district_name} — State Testing</div>
-      <div class="header-subtitle">${data.district_name} · 2025–2026</div></div>
-    </div>
-    <div class="header-meta">${data.report_date ? 'Report Date: '+new Date(data.report_date).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'<br>' : ''}2025–2026 Administration</div>
-  </div>
-</header>
-<nav class="nav-strip"><div class="nav-inner">
-  <button class="nav-btn active" onclick="showPage('district',this)">🏫 District Overview</button>
-  <button class="nav-btn" onclick="showPage('schools',this)">🏛 School Sites</button>
-</div></nav>
-<main class="main">
-  <div id="page-district" class="page active">
-    <div class="section-header"><div class="section-title">District-Wide Completion Rates</div>
-    <div class="section-subtitle">All test programs · ${data.district_name}</div></div>
-    <div class="summary-row" id="dist-summary"></div><div id="dist-sections"></div>
-  </div>
-  <div id="page-schools" class="page">
-    <div id="schools-list">
-      <div class="section-header"><div class="section-title">School Site Overview</div>
-      <div class="section-subtitle">Click a school to view detailed completion data</div></div>
-      <div class="school-grid" id="school-grid"></div>
-    </div>
-    <div id="school-detail" style="display:none">
-      <div class="school-detail-header">
-        <div><div class="section-title" id="sch-name"></div><div class="section-subtitle">School site completion rates</div></div>
-        <button class="back-btn" onclick="document.getElementById('schools-list').style.display='block';document.getElementById('school-detail').style.display='none'">← All Schools</button>
-      </div>
-      <div class="summary-row" id="sch-summary"></div><div id="sch-sections"></div>
-    </div>
-  </div>
-</main>
-<script>
-const DATA=${JSON.stringify(data)};
-const PC={'Smarter Summative':'#e8734a','CAST':'#4a90a4','CAA ELA & Math':'#6b9e5e','CAA Science':'#9b6bb5'};
-const CHARTS={};
-function pctColor(v){return v===0?'#d0d0d0':v>=80?'#2e7d4f':v>=40?'#c47a1e':'#b84040';}
-function gradeSort(a,b){const g=s=>{const m=(s['Test Name']||'').match(/Grade (\\d+)/i)||(s['Test Name']||'').match(/(\\d+)/);return m?+m[1]:999;};return g(a)-g(b);}
-function shortLbl(n){return n.replace(/CAA Grade \\d+ - /,'').replace('CAA ','').replace(' CAT Test',' CAT').replace('Performance Task','PT').replace(' Sciences',' Sci.');}
-function showPage(n,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');if(btn)btn.classList.add('active');}
-function buildSummaryCards(el,pd){if(!pd||!Object.keys(pd).length){el.innerHTML='';return;}const all=Object.values(pd).flat(),tr=all.reduce((s,r)=>s+r['Registered Tests'],0),tc=all.reduce((s,r)=>s+r['Completed Tests'],0),op=tr>0?(tc/tr*100).toFixed(1):'0.0';let h=\`<div class="summary-card" style="--c:#1a1a2e"><div class="summary-card-label">Overall Completion</div><div class="summary-card-value">\${op}%</div><div class="summary-card-sub">\${tc.toLocaleString()} / \${tr.toLocaleString()} tests</div></div>\`;Object.entries(pd).forEach(([p,rows])=>{const r=rows.reduce((s,r)=>s+r['Registered Tests'],0),c=rows.reduce((s,r)=>s+r['Completed Tests'],0),pct=r>0?(c/r*100).toFixed(1):'0.0';h+=\`<div class="summary-card" style="--c:\${PC[p]||'#888'}"><div class="summary-card-label">\${p}</div><div class="summary-card-value">\${pct}%</div><div class="summary-card-sub">\${c.toLocaleString()} / \${r.toLocaleString()} tests</div></div>\`;});el.innerHTML=h;}
-function buildTestSections(container,pd,pfx){container.innerHTML='';if(!pd||!Object.keys(pd).length)return;['Smarter Summative','CAST','CAA ELA & Math','CAA Science'].forEach(prog=>{if(!pd[prog])return;const rows=[...pd[prog]].sort(gradeSort),color=PC[prog],id=(pfx+'_'+prog).replace(/[^a-z0-9]/gi,'_');let cs=[];if(prog==='Smarter Summative'){const ela=rows.filter(r=>r['Test Name'].includes('ELA')),math=rows.filter(r=>r['Test Name'].includes('Math'));if(ela.length)cs.push({title:'ELA',color:'#e8734a',rows:ela});if(math.length)cs.push({title:'Math',color:'#4a90a4',rows:math});}else cs.push({title:prog,color,rows});const chartsH=cs.map((c,i)=>\`<div><div class="chart-title"><span style="width:8px;height:8px;border-radius:50%;background:\${c.color};flex-shrink:0;display:inline-block"></span>\${c.title} — % Completed</div><div class="chart-canvas-wrap"><canvas id="\${id}_c\${i}"></canvas></div></div>\`).join('');const tableH=\`<div style="grid-column:1/-1"><table class="data-table"><thead><tr><th>Test Name</th><th>Registered</th><th>Completed</th><th>% Completed</th></tr></thead><tbody>\${rows.map(r=>{const bc=pctColor(r.pct_completed);return\`<tr><td>\${r['Test Name']}</td><td>\${r['Registered Tests'].toLocaleString()}</td><td>\${r['Completed Tests'].toLocaleString()}</td><td><div class="pct-bar-wrap"><div class="pct-bar-track"><div class="pct-bar-fill" style="width:\${r.pct_completed}%;background:\${bc}"></div></div><span class="pct-bar-label" style="color:\${bc}">\${r.pct_completed.toFixed(1)}%</span></div></td></tr>\`;}).join('')}</tbody></table></div>\`;const sec=document.createElement('div');sec.className='test-section';sec.innerHTML=\`<div class="test-section-header" onclick="this.parentElement.classList.toggle('collapsed')"><div class="test-section-title-row"><div class="test-section-badge" style="background:\${color}"></div><div class="test-section-name">\${prog}</div></div><span class="test-section-toggle">▾</span></div><div class="test-section-body">\${chartsH}\${tableH}</div>\`;container.appendChild(sec);requestAnimationFrame(()=>{cs.forEach((c,i)=>{const cid=id+'_c'+i;if(CHARTS[cid])CHARTS[cid].destroy();const ctx=document.getElementById(cid);if(!ctx)return;const vals=c.rows.map(r=>r.pct_completed);CHARTS[cid]=new Chart(ctx,{type:'bar',data:{labels:c.rows.map(r=>shortLbl(r['Test Name'])),datasets:[{data:vals,backgroundColor:vals.map(v=>v===0?'rgba(200,200,200,.5)':v>=80?'rgba(46,125,79,.75)':v>=40?'rgba(196,122,30,.75)':'rgba(184,64,64,.75)'),borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>\` \${c.raw.toFixed(1)}% completed\`}}},scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%',font:{size:10,family:'DM Sans'},color:'#6b6b8a'},grid:{color:'rgba(0,0,0,.05)'}},x:{ticks:{font:{size:9,family:'DM Sans'},color:'#6b6b8a',maxRotation:40,minRotation:30},grid:{display:false}}}}});});});});}
-function buildSchoolGrid(){const grid=document.getElementById('school-grid');if(!DATA.schools||!Object.keys(DATA.schools).length){grid.innerHTML='';return;}grid.innerHTML=Object.keys(DATA.schools).map(sch=>{const pd=DATA.schools[sch];const bars=['Smarter Summative','CAST','CAA ELA & Math','CAA Science'].map(p=>{if(!pd[p])return '';const r=pd[p].reduce((s,x)=>s+x['Registered Tests'],0),c=pd[p].reduce((s,x)=>s+x['Completed Tests'],0),pct=r>0?(c/r*100):0,bc=pctColor(pct),lbl=p==='Smarter Summative'?'SBAC':p==='CAA ELA & Math'?'CAA ELA':p;return\`<div class="school-mini-row"><span class="school-mini-label">\${lbl}</span><div class="school-mini-track"><div class="school-mini-fill" style="width:\${pct}%;background:\${bc}"></div></div><span class="school-mini-pct" style="color:\${bc}">\${pct.toFixed(0)}%</span></div>\`;}).join('');return\`<div class="school-card" onclick="showSchoolDetail(\${JSON.stringify(sch)})"><div class="school-card-name">\${sch}</div><div class="school-mini-bars">\${bars}</div></div>\`;}).join('');}
-function showSchoolDetail(sch){document.getElementById('schools-list').style.display='none';document.getElementById('school-detail').style.display='block';document.getElementById('sch-name').textContent=sch;const pd=DATA.schools[sch]||{};buildSummaryCards(document.getElementById('sch-summary'),pd);buildTestSections(document.getElementById('sch-sections'),pd,'sch_'+sch.replace(/\\s+/g,'_'));window.scrollTo({top:0,behavior:'smooth'});}
-document.addEventListener('DOMContentLoaded',()=>{buildSummaryCards(document.getElementById('dist-summary'),DATA.district);buildTestSections(document.getElementById('dist-sections'),DATA.district,'dist');buildSchoolGrid();});
-<\/script></body></html>`;
+function showError(msg) {
+  document.getElementById('error-text').textContent = msg;
+  showDistrictState('error');
 }
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-function showProc(on, msg='Processing…') {
-  document.getElementById('proc-overlay').classList.toggle('hidden',!on);
-  document.getElementById('proc-text').textContent = msg;
+function setProgress(pct, label) {
+  document.getElementById('load-bar').style.width  = pct + '%';
+  document.getElementById('load-text').textContent = label;
 }
 
-function setStatus(msg, type) {
-  const el = document.getElementById('status-bar');
-  el.textContent = msg;
-  el.className = 'status-bar' + (type ? ' '+type : '');
-}
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+loadAll();
 </script>
 </body>
 </html>
