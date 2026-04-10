@@ -223,7 +223,7 @@
 <script>
 // ─── CONFIGURE THESE TWO VALUES ───────────────────────────────────────────────
 // Replace with your Apps Script Web App URL (you'll get this after deploying the script)
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwqgO5-0Q7tHzevkSbdhvZZ_OHTR7At6J4h1DBBaGbx1qLKbpFcgQOCjgzXDNG9309R/exec';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxB-jvtU91jvhCYQo1G3bO3-aET1enPlhgmFIMOfh9KqU2WX1Ht97j1CriVUvyGcskM/exec';
 
 // Replace with your Google Drive folder ID (from the folder's share URL)
 const DRIVE_FOLDER_ID = '1TJGMYsmQANe6BuXYPpxGM4-w96fCDlCE';
@@ -305,25 +305,21 @@ async function loadAll() {
   }
 }
 
-// ─── FETCH & PARSE XLSX from Drive ───────────────────────────────────────────
+// ─── FETCH & PARSE XLSX via Apps Script proxy ────────────────────────────────
 async function fetchXlsx(fileId) {
-  // Use a CORS proxy for Drive downloads (Drive blocks direct cross-origin fetches)
-  const url = `https://drive.google.com/uc?export=download&id=${fileId}`;
-  
-  // Try direct first (works if served from same origin or CORS is allowed)
-  let res;
-  try {
-    res = await fetch(url);
-    if (!res.ok) throw new Error('Direct fetch failed');
-  } catch(e) {
-    // Fall back: route through Apps Script which can fetch from Drive server-side
-    const proxyUrl = APPS_SCRIPT_URL + '?action=file&id=' + fileId;
-    res = await fetch(proxyUrl);
-    if (!res.ok) throw new Error('Could not fetch file ' + fileId);
-  }
-  
-  const buf = await res.arrayBuffer();
-  const wb  = XLSX.read(buf, { type: 'array' });
+  // Route through Apps Script — it fetches from Drive server-side and returns
+  // the file as base64, bypassing browser CORS restrictions entirely
+  const proxyUrl = APPS_SCRIPT_URL + '?action=file&id=' + fileId;
+  const res = await fetch(proxyUrl);
+  if (!res.ok) throw new Error('Could not fetch file ' + fileId + ' (status ' + res.status + ')');
+  const json = await res.json();
+  if (!json.ok) throw new Error('Apps Script error: ' + json.error);
+
+  // Decode base64 → binary → parse with SheetJS
+  const binary = atob(json.data);
+  const bytes  = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  const wb = XLSX.read(bytes, { type: 'array' });
   return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
 }
 
